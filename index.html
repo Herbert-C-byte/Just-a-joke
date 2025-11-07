@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tomorrow Is Better</title>
+
+<style>
+  /* --- BASE STYLING --- */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow-x: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #516bff, #a8c3ff);
+    color: white;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeIn 1.2s forwards;
+  }
+
+  .message {
+    max-width: 300px;
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    line-height: 1.4;
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 0.4s;
+  }
+
+  #her-pic {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    opacity: 0.7;
+    transition: 0.4s;
+    transform: scale(0.9);
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 0.8s;
+  }
+
+  #her-pic:hover {
+    transform: scale(1.04) rotate(1deg);
+    opacity: 1;
+    box-shadow: 0 8px 25px rgba(255,255,255,0.6);
+  }
+
+  /* --- BUTTON --- */
+  button {
+    margin-top: 2rem;
+    padding: 12px 26px;
+    background: white;
+    color: #516bff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px rgba(255,255,255,0.4);
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 1.2s;
+  }
+
+  button:hover {
+    transform: scale(1.12);
+  }
+
+  #joke {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 30px;
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 1.4s;
+    text-align: center;
+  }
+
+  /* --- TYPEWRITER EFFECT --- */
+  .typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid white;
+    width: 0;
+    animation: typing 3s steps(40, end) forwards, blink 0.8s infinite 3s;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  /* --- SPARKLES --- */
+  .sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+  }
+
+  /* --- FADE IN --- */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+
+<body>
+
+<h1 class="typewriter">Hey, cheer up 😊</h1>
+
+<p class="message">
+  No matter what happens, tomorrow is better.  
+  This page is custom made for you.
+</p>
+
+<!-- Placeholder image (replace later) -->
+<img id="her-pic" src="https://via.placeholder.com/250x250.png?text=Your+Photo+Here" alt="Soon your picture will be here">
+
+<button id="joke-btn">Press me</button>
+
+<p id="joke"></p>
+
+<script>
+  /* --- Sparkle Generator --- */
+  function createSparkle() {
+    const s = document.createElement("div");
+    s.classList.add("sparkle");
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = 4 + Math.random() * 6 + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 10000);
+  }
+  setInterval(createSparkle, 300);
+
+  /* --- Joke Lines --- */
+  const btn = document.getElementById("joke-btn");
+  const joke = document.getElementById("joke");
+
+  const lines = [
+    "Smile — it looks ridiculously good on you.",
+    "Fun fact: you're officially way cooler than you think.",
+    "If happiness had a loading bar, yours is at 99% now.",
+    "Warning: this website may cause excessive smiling 😄",
+    "You're doing better than you realize. I promise."
+  ];
+
+  btn.addEventListener("click", () => {
+    const r = Math.floor(Math.random() * lines.length);
+    joke.textContent = lines[r];
+  });
+</script>
+
+</body>
+</html>
