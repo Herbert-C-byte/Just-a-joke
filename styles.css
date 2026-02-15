@@ -1,0 +1,154 @@
+  /* --- BASE STYLING --- */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow-x: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #516bff, #a8c3ff);
+    color: white;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeIn 1.2s forwards;
+  }
+
+  .message {
+    max-width: 300px;
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    line-height: 1.4;
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 0.4s;
+  }
+
+  #her-pic {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    opacity: 0.7;
+    transition: 0.4s;
+    transform: scale(0.9);
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 0.8s;
+  }
+
+  #her-pic:hover {
+    transform: scale(1.04) rotate(1deg);
+    opacity: 1;
+    box-shadow: 0 8px 25px rgba(255,255,255,0.6);
+  }
+
+  /* --- BUTTON --- */
+  button {
+    margin-top: 2rem;
+    padding: 12px 26px;
+    background: white;
+    color: #516bff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px rgba(255,255,255,0.4);
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 1.2s;
+  }
+
+  button:hover {
+    transform: scale(1.12);
+  }
+
+  /* Focus styles for accessibility */
+  button:focus-visible {
+    outline: 3px solid rgba(255,255,255,0.35);
+    outline-offset: 4px;
+  }
+
+  /* Copy button specific styles */
+  #copy-btn {
+    margin-left: 0.6rem;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #copy-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  #joke {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 30px;
+    opacity: 0;
+    animation: fadeIn 1.2s forwards 1.4s;
+    text-align: center;
+  }
+
+  /* --- TYPEWRITER EFFECT --- */
+  .typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid white;
+    width: 0;
+    animation: typing 3s steps(40, end) forwards, blink 0.8s infinite 3s;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  /* --- SPARKLES --- */
+  .sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+  }
+
+  /* --- FADE IN --- */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Respect user's reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+    .typewriter { border-right: none; width: auto; }
+  }
